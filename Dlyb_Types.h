@@ -132,7 +132,7 @@ typedef dlyb_TestResult_t ( *dlyb_TestCallback_t )( void * context );
 typedef struct
 {
     dlyb_PeriphId_t     PeriphId;      /**< Instance to configure                                   */
-    dlyb_Frequency_Hz_t InputClock_Hz; /**< Frequency of the clock that passes the delay line, in Hz */
+    dlyb_Frequency_Hz_t InputClockHz;  /**< Frequency of the clock that passes the delay line, in Hz */
     dlyb_Phase_t        StartPhase;    /**< Output clock phase applied once the block is enabled     */
 }   dlyb_Config_t;
 

@@ -148,7 +148,7 @@ static dlyb_RequestState_t UtDlyb_InitNominal( void )
 
     ( void )Dlyb_Get_DefaultConfig( &dlybConfig );
     dlybConfig.PeriphId      = DLYB_PERIPH_SDMMC1;
-    dlybConfig.InputClock_Hz = UT_DLYB_CLK_HZ;
+    dlybConfig.InputClockHz  = UT_DLYB_CLK_HZ;
     dlybConfig.StartPhase    = 0u;
 
     return ( Dlyb_Init( &dlybConfig ) );
@@ -238,7 +238,7 @@ void Ut_Dlyb_Get_ModuleVersion_Called_ReturnsVersion( void )
 
 /**
  * \par Expected results
- * A NULL output pointer is rejected with DLYB_REQUEST_ERROR.
+ * A DLYB_NULL_PTR output pointer is rejected with DLYB_REQUEST_ERROR.
  */
 void Ut_Dlyb_Get_DefaultConfig_NullPtr_ReturnsError( void )
 {
@@ -255,7 +255,7 @@ void Ut_Dlyb_Get_DefaultConfig_Called_FillsDefaults( void )
     dlyb_Config_t dlybConfig;
 
     TEST_ASSERT_EQUAL( DLYB_REQUEST_OK, Dlyb_Get_DefaultConfig( &dlybConfig ) );
-    TEST_ASSERT_EQUAL( DLYB_INPUT_CLOCK_MIN_HZ, dlybConfig.InputClock_Hz );
+    TEST_ASSERT_EQUAL( DLYB_INPUT_CLOCK_MIN_HZ, dlybConfig.InputClockHz );
     TEST_ASSERT_EQUAL( 0u, dlybConfig.StartPhase );
 }
 
@@ -272,7 +272,7 @@ void Ut_Dlyb_Task_Called_ReturnsImmediately( void )
 
 /**
  * \par Expected results
- * A NULL output pointer is rejected with DLYB_REQUEST_ERROR.
+ * A DLYB_NULL_PTR output pointer is rejected with DLYB_REQUEST_ERROR.
  */
 void Ut_Dlyb_Get_PhaseCount_NullPtr_ReturnsError( void )
 {
@@ -286,7 +286,7 @@ void Ut_Dlyb_Get_PhaseCount_NullPtr_ReturnsError( void )
 
 /**
  * \par Expected results
- * A NULL configuration pointer is rejected with DLYB_REQUEST_ERROR.
+ * A DLYB_NULL_PTR configuration pointer is rejected with DLYB_REQUEST_ERROR.
  */
 void Ut_Dlyb_Init_NullPtr_ReturnsError( void )
 {
@@ -337,7 +337,7 @@ void Ut_Dlyb_Init_ClockBelowMinimum_ReturnsError( void )
     dlyb_Config_t dlybConfig;
 
     ( void )Dlyb_Get_DefaultConfig( &dlybConfig );
-    dlybConfig.InputClock_Hz = ( DLYB_INPUT_CLOCK_MIN_HZ - 1u );
+    dlybConfig.InputClockHz  = ( DLYB_INPUT_CLOCK_MIN_HZ - 1u );
 
     TEST_ASSERT_EQUAL( DLYB_REQUEST_ERROR, Dlyb_Init( &dlybConfig ) );
 }
@@ -491,7 +491,7 @@ void Ut_Dlyb_Set_Phase_Nominal_UpdatesCfgrAndState( void )
 
 /**
  * \par Expected results
- * A NULL output pointer is rejected with DLYB_REQUEST_ERROR.
+ * A DLYB_NULL_PTR output pointer is rejected with DLYB_REQUEST_ERROR.
  */
 void Ut_Dlyb_Get_Phase_NullPtr_ReturnsError( void )
 {
@@ -575,7 +575,7 @@ void Ut_Dlyb_Set_LengthDetect_ClockNeverSettles_ReturnsError( void )
 
 /**
  * \par Expected results
- * NULL configuration / result pointers and a missing test callback are rejected.
+ * DLYB_NULL_PTR configuration / result pointers and a missing test callback are rejected.
  */
 void Ut_Dlyb_Set_Tuning_NullParams_ReturnsError( void )
 {

@@ -78,7 +78,7 @@ dlyb_RequestState_t Dlyb_Get_DefaultConfig( dlyb_Config_t * const dlybConfig )
     if( DLYB_NULL_PTR != dlybConfig )
     {
         dlybConfig->PeriphId      = (dlyb_PeriphId_t)0u;
-        dlybConfig->InputClock_Hz = DLYB_INPUT_CLOCK_MIN_HZ;
+        dlybConfig->InputClockHz  = DLYB_INPUT_CLOCK_MIN_HZ;
         dlybConfig->StartPhase    = 0u;
 
         retState = DLYB_REQUEST_OK;
@@ -203,11 +203,11 @@ dlyb_RequestState_t Dlyb_Init( const dlyb_Config_t * const dlybConfig )
     dlyb_RequestState_t retState = DLYB_REQUEST_ERROR;
     dlyb_PeriphId_t      periphId = DLYB_PERIPH_CNT;
 
-    if( ( DLYB_NULL_PTR          != dlybConfig                              ) &&
-        ( DLYB_PERIPH_CNT        > dlybConfig->PeriphId                     ) &&
-        ( DLYB_PHASE_CNT_H5      > dlybConfig->StartPhase                   ) &&
-        ( DLYB_INPUT_CLOCK_MIN_HZ <= dlybConfig->InputClock_Hz              ) &&
-        ( DLYB_FUNCTION_ACTIVE   != dlyb_State[dlybConfig->PeriphId].Used   )    )
+    if( ( DLYB_NULL_PTR          != dlybConfig                            ) &&
+        ( DLYB_PERIPH_CNT        > dlybConfig->PeriphId                   ) &&
+        ( DLYB_PHASE_CNT_H5      > dlybConfig->StartPhase                 ) &&
+        ( DLYB_INPUT_CLOCK_MIN_HZ <= dlybConfig->InputClockHz             ) &&
+        ( DLYB_FUNCTION_ACTIVE   != dlyb_State[dlybConfig->PeriphId].Used )    )
     {
         periphId = dlybConfig->PeriphId;
 

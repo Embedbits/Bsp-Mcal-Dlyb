@@ -161,7 +161,7 @@ dlyb_TuningResult_t tuningResult;
 
 (void)Dlyb_Get_DefaultConfig( &dlybConfig );
 dlybConfig.PeriphId       = DLYB_PERIPH_OCTOSPI1;
-dlybConfig.InputClock_Hz  = 100000000u;
+dlybConfig.InputClockHz   = 100000000u;
 (void)Dlyb_Init( &dlybConfig );
 
 tuningConfig.TestCallback = Ospi_ReadPatternTest;
