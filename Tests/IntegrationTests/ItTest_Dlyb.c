@@ -88,7 +88,7 @@ void It_Dlyb_Init_Nominal_EnablesBlock( void )
 
     (void)Dlyb_Get_DefaultConfig( &dlybConfig );
     dlybConfig.PeriphId      = DLYB_PERIPH_SDMMC1;
-    dlybConfig.InputClock_Hz = IT_DLYB_CLK_HZ;
+    dlybConfig.InputClockHz  = IT_DLYB_CLK_HZ;
     dlybConfig.StartPhase    = 0u;
 
     TEST_ASSERT_EQUAL( DLYB_REQUEST_OK, Dlyb_Init( &dlybConfig ) );
@@ -113,7 +113,7 @@ void It_Dlyb_Set_Phase_RoundTrip( void )
 
     (void)Dlyb_Get_DefaultConfig( &dlybConfig );
     dlybConfig.PeriphId      = DLYB_PERIPH_SDMMC1;
-    dlybConfig.InputClock_Hz = IT_DLYB_CLK_HZ;
+    dlybConfig.InputClockHz  = IT_DLYB_CLK_HZ;
     dlybConfig.StartPhase    = 0u;
 
     TEST_ASSERT_EQUAL( DLYB_REQUEST_OK, Dlyb_Init( &dlybConfig ) );
@@ -162,7 +162,7 @@ void It_Dlyb_Set_LengthDetect_Completes( void )
 
     (void)Dlyb_Get_DefaultConfig( &dlybConfig );
     dlybConfig.PeriphId      = DLYB_PERIPH_SDMMC1;
-    dlybConfig.InputClock_Hz = IT_DLYB_CLK_HZ;
+    dlybConfig.InputClockHz  = IT_DLYB_CLK_HZ;
     dlybConfig.StartPhase    = 0u;
 
     TEST_ASSERT_EQUAL( DLYB_REQUEST_OK, Dlyb_Init( &dlybConfig ) );
